@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d17">
+    <title>Deadlock Detectives | OS Toolkit</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="ambient ambient-cyan"></div>
+    <div class="ambient ambient-pink"></div>
+    <div class="ambient ambient-green"></div>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a class="brand" href="#dashboard" aria-label="Deadlock Detectives home">
+                <span class="brand-symbol">◆</span>
+                <span class="brand-name">DEADLOCK <b>DETECTIVES</b></span>
+            </a>
+
+            <div class="nav-heading">// WORKSPACE</div>
+
+            <nav class="navigation" aria-label="Main navigation">
+                <a href="#dashboard" class="active"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+                <a href="#system"><i class="fa-solid fa-sliders"></i><span>System Input</span></a>
+                <a href="#banker"><i class="fa-solid fa-shield-halved"></i><span>Banker's Algorithm</span></a>
+                <a href="#detection"><i class="fa-solid fa-magnifying-glass-chart"></i><span>Deadlock Detection</span></a>
+                <a href="#graph"><i class="fa-solid fa-diagram-project"></i><span>Wait-for Graph</span></a>
+                <a href="#recovery"><i class="fa-solid fa-rotate"></i><span>Recovery</span></a>
+            </nav>
+
+            <div class="nav-heading">// ANALYSIS TOOLS</div>
+
+            <nav class="navigation" aria-label="Analysis tools">
+                <a href="#scenario"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Random Scenario</span></a>
+                <a href="#comparison"><i class="fa-solid fa-code-compare"></i><span>Compare Algorithms</span></a>
+                <a href="#reports"><i class="fa-solid fa-file-lines"></i><span>Reports</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-status">
+                    <span class="status-light"></span> INTERFACE READY
+                </div>
+                <p>OPERATING SYSTEMS LAB</p>
+                <p class="version">DEADLOCK TOOLKIT / V1.0</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="dashboard">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="topbar-label">
+                    <span class="topbar-mark">◆</span>
+                    <span>DEADLOCK DETECTIVES <b>/ OS LAB</b></span>
+                </div>
+
+                <div class="top-actions">
+
+                    <label class="top-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="dashboard-search" placeholder="Search modules..." aria-label="Search modules">
+                    </label>
+
+                    <a href="#system" class="new-button">
+                        <i class="fa-solid fa-plus"></i> NEW SCENARIO
+                    </a>
+
+                    <div class="secure-label">
+                        <span class="status-light"></span> SIMULATOR UI
+                    </div>
+
+                    <div class="user-avatar" title="Deadlock Detectives">DD</div>
+
+                </div>
+            </header>
+
+
+            <!-- PAGE HEADING -->
+            <section class="page-heading">
+
+                <div>
+                    <div class="small-label">// OPERATING SYSTEMS LABORATORY</div>
+                    <h1>SYSTEM <span>OVERVIEW</span></h1>
+                    <p>Configure resources, analyze system safety and study deadlock scenarios.</p>
+                </div>
+
+                <div class="clock-info">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span>RESOURCE SIMULATION WORKSPACE</span>
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid" aria-label="System summary">
+
+                <article class="stat-card cyan-card">
+                    <div class="stat-label">TOTAL PROCESSES</div>
+                    <div class="stat-value" id="process-count">--</div>
+                    <div class="stat-bottom">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Configured processes</span>
+                    </div>
+                </article>
+
+                <article class="stat-card pink-card">
+                    <div class="stat-label">RESOURCE TYPES</div>
+                    <div class="stat-value" id="resource-count">--</div>
+                    <div class="stat-bottom">
+                        <i class="fa-solid fa-cubes"></i>
+                        <span>Configured categories</span>
+                    </div>
+                </article>
+
+                <article class="stat-card green-card">
+                    <div class="stat-label">SYSTEM SAFETY</div>
+                    <div class="stat-value status-value" id="safety-status">NOT RUN</div>
+                    <div class="stat-bottom">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Banker's result</span>
+                    </div>
+                </article>
+
+                <article class="stat-card yellow-card">
+                    <div class="stat-label">DEADLOCK STATUS</div>
+                    <div class="stat-value status-value" id="deadlock-status">NOT CHECKED</div>
+                    <div class="stat-bottom">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>Detection result</span>
+                    </div>
+                </article>
+
+            </section>
+
+
+            <!-- DASHBOARD COLUMNS -->
+            <section class="dashboard-grid">
+
+                <div class="left-column">
+
+                    <!-- SYSTEM INPUT -->
+                    <section class="panel" id="system">
+
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-tag">// RESOURCE MANAGEMENT</div>
+                                <h2>SYSTEM CONFIGURATION &amp; INPUT</h2>
+                            </div>
+
+                            <span class="badge info-badge">MANUAL / FILE INPUT</span>
+                        </div>
+
+                        <div class="config-row">
+
+                            <label class="config-field">
+                                NUMBER OF PROCESSES
+                                <input type="number" id="process-input" min="1" max="10" value="5">
+                            </label>
+
+                            <label class="config-field">
+                                RESOURCE TYPES
+                                <input type="number" id="resource-input" min="1" max="10" value="3">
+                            </label>
+
+                            <button class="primary-action" id="apply-config" type="button">
+                                <i class="fa-solid fa-check"></i> APPLY SIZE
+                            </button>
+
+                        </div>
+
+                        <div class="matrix-input-grid">
+
+                            <div class="input-block">
+                                <label for="allocation-input">
+                                    <i class="fa-solid fa-table"></i> ALLOCATION MATRIX
+                                </label>
+                                <textarea id="allocation-input" rows="5" spellcheck="false" placeholder="0 1 0&#10;2 0 0&#10;3 0 2&#10;2 1 1&#10;0 0 2"></textarea>
+                                <small>Current resource allocation. One process per row.</small>
+                            </div>
+
+                            <div class="input-block">
+                                <label for="maximum-input">
+                                    <i class="fa-solid fa-table-cells"></i> MAXIMUM MATRIX
+                                </label>
+                                <textarea id="maximum-input" rows="5" spellcheck="false" placeholder="7 5 3&#10;3 2 2&#10;9 0 2&#10;2 2 2&#10;4 3 3"></textarea>
+                                <small>Maximum resource demand for each process.</small>
+                            </div>
+
+                            <div class="input-block">
+                                <label for="request-matrix-input">
+                                    <i class="fa-solid fa-hourglass-half"></i> REQUEST MATRIX
+                                </label>
+                                <textarea id="request-matrix-input" rows="5" spellcheck="false" placeholder="0 0 0&#10;0 0 0&#10;0 0 0&#10;0 0 0&#10;0 0 0"></textarea>
+                                <small>Outstanding requests for deadlock detection.</small>
+                            </div>
+
+                            <div class="input-block">
+                                <label for="available-input">
+                                    <i class="fa-solid fa-boxes-stacked"></i> AVAILABLE VECTOR
+                                </label>
+                                <textarea id="available-input" rows="2" spellcheck="false" placeholder="3 3 2"></textarea>
+                                <small>Currently available units for each resource type.</small>
+                            </div>
+
+                        </div>
+
+                        <div class="input-actions">
+
+                            <button class="primary-action" id="load-manual-input" type="button">
+                                <i class="fa-solid fa-check-double"></i> VALIDATE &amp; LOAD DATA
+                            </button>
+
+                            <label class="file-upload" for="input-file">
+                                <i class="fa-solid fa-file-arrow-up"></i> LOAD FROM FILE
+                                <input type="file" id="input-file" accept=".txt,text/plain">
+                            </label>
+
+                            <button class="ghost-button" id="load-example" type="button">
+                                <i class="fa-solid fa-flask"></i> LOAD EXAMPLE
+                            </button>
+
+                        </div>
+
+                        <div class="input-help">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>Use non-negative integers. Maximum must be greater than or equal to Allocation.</span>
+                        </div>
+
+                        <div class="panel-divider"></div>
+
+                        <div class="panel-header compact-header">
+                            <div>
+                                <div class="panel-tag">// DERIVED DATA</div>
+                                <h3>NEED MATRIX</h3>
+                            </div>
+                            <span class="formula">NEED = MAXIMUM − ALLOCATION</span>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table" id="need-table">
+                                <thead>
+                                    <tr>
+                                        <th>PROCESS</th>
+                                        <th>NEED VECTOR</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="need-table-body">
+                                    <tr>
+                                        <td colspan="3" class="empty-state">
+                                            Load valid input to calculate the Need Matrix.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </section>
+
+
+                    <!-- RESOURCE SUMMARY -->
+                    <section class="panel resource-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-tag">// RESOURCE MONITOR</div>
+                                <h2>AVAILABLE RESOURCES</h2>
+                            </div>
+                            <i class="fa-solid fa-boxes-stacked muted-icon"></i>
+                        </div>
+
+                        <div id="resource-summary" class="resource-summary empty-state">
+                            Available resource values will appear after valid system data is loaded.
+                        </div>
+
+                    </section>
+
+
+                    <!-- EXECUTION LOG -->
+                    <section class="panel activity-panel" id="execution-log">
+
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-tag">// ALGORITHM EXECUTION</div>
+                                <h2>EXECUTION LOG</h2>
+                            </div>
+                            <span class="live-indicator">● OUTPUT CONSOLE</span>
+                        </div>
+
+                        <div class="execution-summary">
+                            <div>
+                                <small>LAST OPERATION</small>
+                                <strong id="last-operation">NONE</strong>
+                            </div>
+
+                            <div>
+                                <small>RESULT</small>
+                                <strong id="last-result">NOT AVAILABLE</strong>
+                            </div>
+                        </div>
+
+                        <pre class="execution-output" id="execution-output">DEADLOCK DETECTIVES / SYSTEM CONSOLE
+
+No algorithm has been executed yet.
+
+1. Enter Allocation, Maximum, Request and Available data.
+2. Validate and load the system.
+3. Select an algorithm to view its execution trace.</pre>
+
+                    </section>
+
+                </div>
+
+
+                <!-- RIGHT COLUMN -->
+                <aside class="right-column">
+
+                    <!-- PROJECT NOTES -->
+                    <section class="panel alert-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-tag">// PROJECT GUIDE</div>
+                                <h2>ANALYSIS NOTES</h2>
+                            </div>
+                        </div>
+
+                        <div class="alert-item alert-cyan">
+                            <div class="alert-title">
+                                <i class="fa-solid fa-circle-info"></i> Input Validation
+                            </div>
+                            <p>Checks matrix dimensions, non-negative values and Maximum ≥ Allocation.</p>
+                            <small>INPUT RULES</small>
+                        </div>
+
+                        <div class="alert-item alert-yellow">
+                            <div class="alert-title">
+                                <i class="fa-solid fa-shield-halved"></i> Safety Analysis
+                            </div>
+                            <p>Banker's Algorithm uses Work and Finish to search for a safe sequence.</p>
+                            <small>AVOIDANCE</small>
+                        </div>
+
+                        <div class="alert-item alert-pink">
+                            <div class="alert-title">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i> Deadlock Detection
+                            </div>
+                            <p>Uses Allocation, Available and the current Request matrix to find unfinished processes.</p>
+                            <small>DETECTION</small>
+                        </div>
+
+                    </section>
+
+
+                    <!-- QUICK LINKS -->
+                    <section class="panel quick-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-tag">// QUICK ACCESS</div>
+                                <h2>ALGORITHM CENTER</h2>
+                            </div>
+                        </div>
+
+                        <a href="#banker" class="quick-action">
+                            <span class="quick-icon cyan-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                            <span>
+                                <strong>Banker's Algorithm</strong>
+                                <small>Safety sequence analysis</small>
+                            </span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+
+                        <a href="#detection" class="quick-action">
+                            <span class="quick-icon pink-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+                            <span>
+                                <strong>Deadlock Detection</strong>
+                                <small>Identify blocked processes</small>
+                            </span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+
+                        <a href="#graph" class="quick-action">
+                            <span class="quick-icon green-icon"><i class="fa-solid fa-diagram-project"></i></span>
+                            <span>
+                                <strong>Wait-for Graph</strong>
+                                <small>Process dependency cycle</small>
+                            </span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+
+                        <a href="#recovery" class="quick-action">
+                            <span class="quick-icon yellow-icon"><i class="fa-solid fa-rotate"></i></span>
+                            <span>
+                                <strong>Recovery</strong>
+                                <small>Recovery recommendations</small>
+                            </span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+
+                    </section>
+
+
+                    <!-- TERMINAL COMMAND GUIDE -->
+                    <section class="terminal-panel">
+
+                        <div class="terminal-top">
+                            <div class="terminal-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span>TERMINAL COMMAND REFERENCE</span>
+                        </div>
+
+                        <div class="terminal-body">
+                            <p><span>$</span> make</p>
+                            <p class="terminal-green">Compile the C source files</p>
+
+                            <p><span>$</span> ./build/deadlock-detectives</p>
+                            <p class="terminal-green">Start terminal application</p>
+
+                            <p><span>$</span> ./build/deadlock-detectives examples/safe.txt</p>
+                            <p class="terminal-green">Load a sample input file</p>
+
+                            <p class="terminal-note">
+                                Run these commands in Linux / WSL Terminal.
+                                This panel is a command guide, not a live terminal.
+                            </p>
+                        </div>
+
+                    </section>
+
+                </aside>
+
+            </section>
+
+
+            <!-- MODULE 01: BANKER'S ALGORITHM -->
+            <section class="panel extra-section" id="banker">
+
+                <div class="module-heading">
+                    <div>
+                        <div class="panel-tag">// MODULE 01</div>
+                        <h2>BANKER'S SAFETY ALGORITHM</h2>
+                        <p>Determine whether all processes can finish in a safe order.</p>
+                    </div>
+                    <span class="module-number">01</span>
+                </div>
+
+                <div class="module-actions">
+                    <button class="primary-action" id="run-safety" type="button">
+                        <i class="fa-solid fa-shield-halved"></i> RUN SAFETY CHECK
+                    </button>
+                </div>
+
+                <div class="module-result" id="safety-result">
+                    Safety algorithm output will appear here after execution.
+                </div>
+
+                <div class="request-box">
+
+                    <div class="panel-tag">// RESOURCE REQUEST ALGORITHM</div>
+                    <h3>TEST A RESOURCE REQUEST</h3>
+
+                    <div class="config-row">
+
+                        <label class="config-field">
+                            PROCESS ID
+                            <select id="request-process">
+                                <option value="0">P0</option>
+                                <option value="1">P1</option>
+                                <option value="2">P2</option>
+                                <option value="3">P3</option>
+                                <option value="4">P4</option>
+                            </select>
+                        </label>
+
+                        <label class="config-field request-vector-field">
+                            REQUEST VECTOR
+                            <input type="text" id="request-vector" placeholder="1 0 0">
+                        </label>
+
+                        <button class="primary-action" id="submit-request" type="button">
+                            <i class="fa-solid fa-paper-plane"></i> CHECK REQUEST
+                        </button>
+
+                    </div>
+
+                    <div class="module-result" id="request-result">
+                        Request decision and rollback explanation will appear here.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MODULE 02: DEADLOCK DETECTION -->
+            <section class="panel extra-section" id="detection">
+
+                <div class="module-heading">
+                    <div>
+                        <div class="panel-tag">// MODULE 02</div>
+                        <h2>MULTIPLE-INSTANCE DEADLOCK DETECTION</h2>
+                        <p>Analyze current outstanding requests and resource allocations.</p>
+                    </div>
+                    <span class="module-number">02</span>
+                </div>
+
+                <button class="primary-action" id="run-detection" type="button">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> RUN DEADLOCK DETECTION
+                </button>
+
+                <div class="module-result" id="detection-result">
+                    Deadlock detection output will appear here after execution.
+                </div>
+
+            </section>
+
+
+            <!-- MODULE 03: WAIT-FOR GRAPH -->
+            <section class="panel extra-section" id="graph">
+
+                <div class="module-heading">
+                    <div>
+                        <div class="panel-tag">// MODULE 03</div>
+                        <h2>WAIT-FOR GRAPH</h2>
+                        <p>Visualize process dependencies for single-instance resource scenarios.</p>
+                    </div>
+                    <span class="module-number">03</span>
+                </div>
+
+                <div class="graph-placeholder" id="wait-for-graph">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <strong>WAIT-FOR GRAPH VIEW</strong>
+                    <span>Graph nodes and directed edges will be rendered here by the graph module.</span>
+                </div>
+
+                <div class="module-result" id="graph-result">
+                    DFS cycle-detection result will appear here.
+                </div>
+
+            </section>
+
+
+            <!-- MODULE 04: RECOVERY -->
+            <section class="panel extra-section" id="recovery">
+
+                <div class="module-heading">
+                    <div>
+                        <div class="panel-tag">// MODULE 04</div>
+                        <h2>DEADLOCK RECOVERY</h2>
+                        <p>Review possible recovery actions after a deadlock is identified.</p>
+                    </div>
+                    <span class="module-number">04</span>
+                </div>
+
+                <button class="secondary-action" id="run-recovery" type="button">
+                    <i class="fa-solid fa-rotate"></i> GENERATE RECOVERY SUGGESTION
+                </button>
+
+                <div class="module-result" id="recovery-result">
+                    Recovery recommendations will appear here.
+                </div>
+
+            </section>
+
+
+            <!-- MODULE 05: RANDOM SCENARIO -->
+            <section class="panel extra-section" id="scenario">
+
+                <div class="module-heading">
+                    <div>
+                        <div class="panel-tag">// MODULE 05</div>
+                        <h2>RANDOM SCENARIO GENERATOR</h2>
+                        <p>Create a test scenario for analysis and what-if experiments.</p>
+                    </div>
+                    <span class="module-number">05</span>
+                </div>
+
+                <div class="module-actions">
+                    <button class="primary-action" id="generate-safe" type="button">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> GENERATE SAFE SCENARIO
+                    </button>
+
+                    <button class="secondary-action" id="generate-deadlock" type="button">
+                        <i class="fa-solid fa-bug"></i> GENERATE DEADLOCK SCENARIO
+                    </button>
+                </div>
+
+                <div class="module-result" id="scenario-result">
+                    Generated scenario details will appear here.
+                </div>
+
+            </section>
+
+
+            <!-- MODULE 06: COMPARISON -->
+            <section class="panel extra-section" id="comparison">
+
+                <div class="module-heading">
+                    <div>
+                        <div class="panel-tag">// MODULE 06</div>
+                        <h2>AVOIDANCE VS DETECTION</h2>
+                        <p>Compare the safety result and current deadlock status for the loaded scenario.</p>
+                    </div>
+                    <span class="module-number">06</span>
+                </div>
+
+                <button class="primary-action" id="compare-algorithms" type="button">
+                    <i class="fa-solid fa-code-compare"></i> COMPARE ALGORITHMS
+                </button>
+
+                <div class="comparison-grid">
+
+                    <div class="comparison-card">
+                        <small>AVOIDANCE</small>
+                        <strong>Banker's Algorithm</strong>
+                        <p>Checks whether granting a request keeps the system in a safe state.</p>
+                        <div id="comparison-safety">Awaiting analysis</div>
+                    </div>
+
+                    <div class="comparison-card">
+                        <small>DETECTION</small>
+                        <strong>Deadlock Detection</strong>
+                        <p>Examines current outstanding requests to identify deadlocked processes.</p>
+                        <div id="comparison-detection">Awaiting analysis</div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MODULE 07: REPORTS -->
+            <section class="panel extra-section" id="reports">
+
+                <div class="module-heading">
+                    <div>
+                        <div class="panel-tag">// MODULE 07</div>
+                        <h2>ANALYSIS REPORT</h2>
+                        <p>Prepare a summary of the current system input and algorithm results.</p>
+                    </div>
+                    <span class="module-number">07</span>
+                </div>
+
+                <button class="secondary-action" id="generate-report" type="button">
+                    <i class="fa-solid fa-file-lines"></i> GENERATE REPORT
+                </button>
+
+                <div class="module-result" id="report-result">
+                    Report preview will appear here.
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <span>© 2026 DEADLOCK DETECTIVES</span>
+                <span>OPERATING SYSTEMS LABORATORY PROJECT</span>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
