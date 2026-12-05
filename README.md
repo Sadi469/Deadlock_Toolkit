@@ -1,4 +1,5 @@
 # Deadlock Detectives — Deadlock Toolkit
+Tuhin on the go
 
 An educational Operating Systems Lab project demonstrating resource allocation, Banker's safety algorithm, resource-request handling, deadlock detection, and a browser-based visual simulator.
 
